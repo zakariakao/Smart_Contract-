@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure voting system</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Optional: needed for ti ti-* icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+</head>
+<body>
+  
+
+
+<div class="app">
+  <h2 class="sr-only">Secure electronic voting system simulator</h2>
+
+  <div class="header">
+    <h1>
+      <i class="ti ti-check-circle" aria-hidden="true" style="font-size:18px;vertical-align:-2px;margin-right:6px;"></i>
+      Secure voting system
+      <span id="status-badge" class="badge badge-active"><i class="ti ti-circle-filled" style="font-size:8px;" aria-hidden="true"></i> Active</span>
+    </h1>
+    <p>JavaScript simulation of the Solidity smart contract — all logic mirrors the on-chain version</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-label">Candidates</div><div class="stat-value" id="stat-candidates">0</div></div>
+    <div class="stat"><div class="stat-label">Total votes</div><div class="stat-value" id="stat-votes">0</div></div>
+    <div class="stat"><div class="stat-label">Status</div><div class="stat-value" id="stat-status" style="font-size:14px;padding-top:4px;">Active</div></div>
+  </div>
+
+  <div id="winner-box" class="winner-box">
+    <h3><i class="ti ti-trophy" aria-hidden="true"></i> Winner</h3>
+    <div class="winner-name" id="winner-name"></div>
+    <div id="winner-votes" style="font-size:13px;color:var(--color-text-success);margin-top:2px;"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-shield-lock" aria-hidden="true"></i> Chairman controls <span style="font-size:11px;color:var(--color-text-tertiary);font-weight:400;text-transform:none;letter-spacing:0;">(0x0000…chairman)</span></div>
+    <div class="row">
+      <input type="text" id="candidate-input" placeholder="Candidate name (e.g. Alice)" maxlength="40" />
+      <button onclick="addCandidate()"><i class="ti ti-plus" aria-hidden="true"></i> Add</button>
+    </div>
+    <div class="divider"></div>
+    <div class="ctrl-row">
+      <button onclick="endVoting()" id="btn-end"><i class="ti ti-player-stop" aria-hidden="true"></i> End voting</button>
+      <button onclick="startVoting()" id="btn-start" disabled><i class="ti ti-player-play" aria-hidden="true"></i> Restart voting</button>
+      <button onclick="getWinner()" id="btn-winner" disabled style="margin-left:auto;"><i class="ti ti-trophy" aria-hidden="true"></i> Get winner</button>
+    </div>
+    <div id="admin-msg"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-users" aria-hidden="true"></i> Cast a vote</div>
+    <div class="row" style="margin-bottom:4px;">
+      <label style="font-size:13px;color:var(--color-text-secondary);white-space:nowrap;">Voter address</label>
+      <select class="acct-select" id="voter-select"></select>
+    </div>
+    <div id="vote-msg"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-list-check" aria-hidden="true"></i> Candidates & results</div>
+    <div id="candidate-list" class="candidate-list">
+      <div class="empty">No candidates yet. Add some above.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-terminal" aria-hidden="true"></i> Event log</div>
+    <div class="log" id="event-log">
+      <div class="log-entry"><span class="log-time">0ms</span><span class="log-ok">Contract deployed. Chairman: 0x0000…chairman</span></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
